@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interactive 3D Solar System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+   <script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three/": "https://cdn.jsdelivr.net/npm/three@0.180.0/",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+
+<body>
+
+    <header class="heading">
+        <h1>SOLAR SYSTEM</h1>
+        <p>Interactive 3D Space Explorer</p>
+    </header>
+
+    <div class="planet-search">
+        <input
+            type="search"
+            id="planetSearch"
+            placeholder="Search a planet..."
+            list="planetOptions"
+        />
+
+        <datalist id="planetOptions">
+            <option value="Mercury">
+            <option value="Venus">
+            <option value="Earth">
+            <option value="Mars">
+            <option value="Jupiter">
+            <option value="Saturn">
+            <option value="Uranus">
+            <option value="Neptune">
+        </datalist>
+
+        <button id="searchBtn">Explore</button>
+    </div>
+
+    <aside class="info-panel" id="infoPanel">
+        <button id="closeInfo">×</button>
+
+        <h2 id="planetName">Planet information</h2>
+
+        <p id="planetDescription"></p>
+
+        <div class="planet-stats">
+            <p>Diameter: <span id="planetDiameter">-</span></p>
+            <p>Distance from Sun: <span id="planetDistance">-</span></p>
+            <p>Orbital period: <span id="planetPeriod">-</span></p>
+            <p>Moons: <span id="planetMoons">-</span></p>
+        </div>
+    </aside>
+
+    <div class="controls">
+
+        <button id="pauseBtn">Pause</button>
+        <button id="resetBtn">Reset Camera</button>
+        <button id="followBtn">Follow: OFF</button>
+
+        <label for="speedControl">Simulation speed</label>
+
+        <input
+            type="range"
+            id="speedControl"
+            min="0"
+            max="5"
+            step="0.1"
+            value="1"
+        />
+
+        <p>Drag to rotate · Scroll to zoom · Click planets</p>
+    </div>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
